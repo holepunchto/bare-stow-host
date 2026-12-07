@@ -111,6 +111,18 @@ test('host wrap emits exit with code', (t) => {
   worker.send('exit', { code: 7 })
 })
 
+test('host wrap emits reload when the worker started its bundle again', (t) => {
+  t.plan(1)
+
+  const [left, right] = pair()
+  const ipc = host.wrap(left)
+  const worker = protocol.attach(right)
+
+  ipc.on('reload', () => t.pass('reload emitted'))
+
+  worker.send('reload')
+})
+
 test('host wrap is the user duplex', (t) => {
   t.plan(1)
 

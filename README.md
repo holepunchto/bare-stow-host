@@ -25,6 +25,8 @@ ipc.write(Buffer.from('hello'))
 const code = await ipc.terminate()
 ```
 
+The handle emits `reload` when the worker has started its bundle again in place and is ready, such as after a change during development, so that the application can set up what it kept in the worker again.
+
 ## License
 
 Apache-2.0
